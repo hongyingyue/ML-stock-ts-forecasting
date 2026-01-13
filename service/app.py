@@ -11,7 +11,7 @@ from pydantic import BaseModel
 # -------------------------
 # Config
 # -------------------------
-ONNX_PATH = os.getenv("ONNX_PATH", "artifacts/mlp_best.onnx")
+ONNX_PATH = os.getenv("ONNX_PATH", "mlp_best.onnx")
 PROVIDERS = ["CPUExecutionProvider"]  # Mac/CPU default
 
 

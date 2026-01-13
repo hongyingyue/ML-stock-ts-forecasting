@@ -2,9 +2,9 @@
 import requests
 import sys
 from typing import List
+import yfinance as yf
 
-
-API_BASE_URL = "http://127.0.0.1:9696"
+API_BASE_URL = 'http://localhost:8080'
 
 
 def check_health() -> None:
@@ -47,12 +47,9 @@ def forecast(last_values: List[float], n_steps: int = 7):
     return preds
 
 
-def main():
+def main(last_values):
     try:
         check_health()
-
-        # Example inputs (must match lag, e.g. lag=2)
-        last_values = [170.1699981689453, 171.89999389648438]
 
         predict(last_values)
         forecast(last_values, n_steps=7)
@@ -69,4 +66,16 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    df = yf.download(
+            "VFV.TO",
+            period="5d",
+            auto_adjust=True,
+            progress=False
+        )
+    print("🔔 Latest prices")
+    print(df, "\n")
+    print("-" * 7)
+
+    # last_values = [170.1699981689453, 171.89999389648438]
+    last_values = df[("Close", "VFV.TO")].iloc[-2:].to_list()
+    main(last_values)

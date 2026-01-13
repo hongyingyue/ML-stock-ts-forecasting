@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ts-forecaster
+  labels:
+    app: ts-forecaster
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ts-forecaster
+  template:
+    metadata:
+      labels:
+        app: ts-forecaster
+    spec:
+      containers:
+      - name: ts-forecaster
+        image: ts-forecaster:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
